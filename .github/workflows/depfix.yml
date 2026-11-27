@@ -1,7 +1,7 @@
 name: depfix
 on:
   schedule:
-    - cron: '0 8 * * 1'  # every Monday at 8am UTC
+    - cron: '0 8 * * 1'  # every Monday at 8am
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bedilk/depfix-action@v0.3.0
-        with:
-          api-key: ${{ secrets.GOOGLE_API_KEY }}
+      - uses: bedilk/depfix-action@v0.3.1
