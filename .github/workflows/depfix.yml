@@ -13,6 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bedilk/depfix-agents@v0.3.0
+      - uses: bedilk/depfix-action@v0.3.0
         with:
           api-key: ${{ secrets.GOOGLE_API_KEY }}
