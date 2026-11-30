@@ -1,1 +1,4 @@
 version: 1
+ignore:
+  - dependency: openai
+    versions: ["7.65.0"]
