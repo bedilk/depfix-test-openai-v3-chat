@@ -1,0 +1,22 @@
+name: depfix-branch-test
+on: workflow_dispatch
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  depfix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'git+https://github.com/bedilk/depfix-agents@feat/reliable-bumps'
+      - run: depfix init --offline --keep-state
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LLM_PROVIDER: bedrock
+          BEDROCK_MODEL: us.anthropic.claude-sonnet-4-6
+          BEDROCK_LIGHT_MODEL: us.anthropic.claude-haiku-4-5-20251001-v1:0
+          DEPFIX_LLM_PROXY_URL: https://63lkgzutcvdsjgmuusa34bnbtu0ddhzn.lambda-url.us-east-1.on.aws
+        run: depfix ci --repo "$GITHUB_REPOSITORY"
